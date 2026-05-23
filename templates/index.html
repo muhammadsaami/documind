@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>DocuMind — Intelligent Document Analysis</title>
+  <meta name="description" content="AI-powered document analysis — summaries, insights, sentiment and live Q&A."/>
+  <link rel="icon" type="image/svg+xml" href="/static/img/favicon.svg"/>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,300;1,9..144,300&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="/static/css/main.css"/>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a class="nav-brand" href="#">
+        <div class="brand-mark">
+          <svg viewBox="0 0 20 20" fill="none" width="14" height="14">
+            <path d="M4 5h7M4 9h10M4 13h6" stroke="#0d0d14" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="16" cy="5" r="2.5" fill="#0d0d14"/>
+          </svg>
+        </div>
+        DocuMind
+      </a>
+      <div class="nav-actions">
+        <span class="nav-pill" id="apiStatus">
+          <span class="live-dot"></span> Connecting...
+        </span>
+        <a href="https://github.com/muhammadsaami/documind" target="_blank" class="nav-gh">
+          <svg viewBox="0 0 24 24" fill="currentColor" width="13" height="13"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.2 11.38.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.61-4.04-1.61-.54-1.38-1.33-1.75-1.33-1.75-1.09-.74.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.49 1 .1-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 3-.4c1.02 0 2.04.13 3 .4 2.28-1.55 3.29-1.23 3.29-1.23.66 1.66.25 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.63-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.83.58C20.57 21.8 24 17.3 24 12c0-6.63-5.37-12-12-12z"/></svg>
+          GitHub
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="hero-left">
+        <div class="hero-tag">
+          <span class="hero-tag-dot"></span>
+          Intelligent · Private · Fast
+        </div>
+        <h1 class="hero-h">Turn any document into<br/><em>clear intelligence</em></h1>
+        <p class="hero-p">Upload or paste any document. Get instant AI-powered summaries, key insights, sentiment scores — and ask questions directly.</p>
+        <div class="hero-btns">
+          <a href="#app-section" class="btn-primary">Start analyzing →</a>
+          <a href="https://github.com/muhammadsaami/documind" target="_blank" class="btn-ghost">View on GitHub</a>
+        </div>
+      </div>
+      <div class="hero-right">
+        <div class="stat-row">
+          <div class="stat-card">
+            <div class="stat-label">Sentiment</div>
+            <div class="stat-val green">84%</div>
+            <div class="stat-delta">↑ Positive</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Readability</div>
+            <div class="stat-val">76%</div>
+            <div class="stat-delta" style="color:var(--d-blue)">↑ Clear</div>
+          </div>
+        </div>
+        <div class="mini-chips">
+          <span class="chip">PDF · TXT · CSV · MD</span>
+          <span class="chip">🔒 No data stored</span>
+          <span class="chip">💬 Live Q&A</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAIN APP -->
+  <section class="app-section" id="app-section">
+    <div class="app-inner">
+      <div class="app-grid">
+
+        <!-- INPUT PANEL -->
+        <div class="panel">
+          <div class="ph">
+            <span class="ph-title">Document input</span>
+            <span class="ph-badge">Step 1</span>
+          </div>
+          <div class="pb">
+            <div class="upload-zone" id="uploadZone" onclick="document.getElementById('fileInput').click()">
+              <svg viewBox="0 0 48 48" fill="none" width="32" height="32" class="upload-icon">
+                <path d="M24 32V16M24 16l-6 6M24 16l6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M8 36a8 8 0 01-2-15.4A12 12 0 0132 14.6 8 8 0 0140 36H8z" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+              <p class="upload-main">Drag &amp; drop file here</p>
+              <p class="upload-sub">or click to browse</p>
+              <div class="upload-types">
+                <span>PDF</span><span>TXT</span><span>MD</span><span>CSV</span>
+              </div>
+            </div>
+            <input type="file" id="fileInput" accept=".pdf,.txt,.md,.csv,.json"/>
+            <div id="fileIndicator" class="file-indicator" style="display:none">
+              <span id="fileName">document.txt</span>
+              <button class="file-remove" onclick="clearFile()">✕</button>
+            </div>
+
+            <div class="or-divider"><span>or paste text</span></div>
+            <textarea id="docText" placeholder="Paste your document content here...&#10;&#10;Research papers, contracts, meeting notes, articles — anything."></textarea>
+
+            <div class="mode-section">
+              <div class="mode-label">Analysis Mode</div>
+              <div class="modes-grid" id="modesGrid">
+                <button class="mode-btn active" data-mode="comprehensive" onclick="setMode(this)">🧠 Comprehensive</button>
+                <button class="mode-btn" data-mode="summary" onclick="setMode(this)">⚡ Quick Summary</button>
+                <button class="mode-btn" data-mode="insights" onclick="setMode(this)">💡 Key Insights</button>
+                <button class="mode-btn" data-mode="sentiment" onclick="setMode(this)">🎯 Sentiment</button>
+              </div>
+            </div>
+
+            <button class="analyze-btn" id="analyzeBtn" onclick="analyzeDoc()">
+              <span class="btn-text">Analyze Document</span>
+              <span class="btn-arrow">→</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- OUTPUT PANEL -->
+        <div class="panel">
+          <div class="ph">
+            <span class="ph-title">Analysis Results</span>
+            <button class="copy-btn" id="copyBtn" onclick="copyResults()" style="display:none">Copy</button>
+          </div>
+          <div class="pb" id="outputPanel">
+            <div class="empty-state">
+              <svg viewBox="0 0 64 64" fill="none" width="44" height="44" class="empty-icon">
+                <circle cx="32" cy="32" r="28" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 4"/>
+                <path d="M22 32h20M32 22v20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+              <p>Your results will appear here once you analyze a document.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CHAT PANEL -->
+      <div class="panel chat-panel">
+        <div class="ph">
+          <span class="ph-title">
+            <span class="chat-dot" id="chatDot"></span>
+            Chat with Document
+          </span>
+          <span class="ph-hint" id="chatHint">Analyze a document to activate</span>
+        </div>
+        <div class="chat-messages" id="chatMessages">
+          <div class="msg msg-system">👋 Analyze a document above, then ask me anything about its content.</div>
+        </div>
+        <div class="chat-input-row">
+          <input type="text" class="chat-input" id="chatInput"
+            placeholder="Ask a question about your document..."
+            onkeydown="if(event.key==='Enter') sendChat()"/>
+          <button class="chat-send" id="chatSend" onclick="sendChat()">
+            <svg viewBox="0 0 20 20" fill="currentColor" width="15"><path d="M10.894 2.553a1 1 0 00-1.788 0l-7 14a1 1 0 001.169 1.409l5-1.429A1 1 0 009 15.571V11a1 1 0 112 0v4.571a1 1 0 00.725.962l5 1.428a1 1 0 001.17-1.408l-7-14z"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRUST SECTION -->
+  <section class="trust-section">
+    <div class="app-inner">
+      <div class="trust-grid">
+        <div class="trust-card">
+          <div class="trust-icon">🔒</div>
+          <h3>No data stored</h3>
+          <p>Everything processed in-session. Nothing saved to any server.</p>
+        </div>
+        <div class="trust-card">
+          <div class="trust-icon">⚡</div>
+          <h3>Instant results</h3>
+          <p>Analysis in under 5 seconds. FastAPI + async backend.</p>
+        </div>
+        <div class="trust-card">
+          <div class="trust-icon">🐍</div>
+          <h3>Python powered</h3>
+          <p>FastAPI backend with full REST API. Open source on GitHub.</p>
+        </div>
+        <div class="trust-card">
+          <div class="trust-icon">📡</div>
+          <h3>REST API</h3>
+          <p>Full API at /api/analyze and /api/chat. Integrate anywhere.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="app-inner footer-inner">
+      <div class="footer-brand">
+        <div class="brand-mark sm">
+          <svg viewBox="0 0 20 20" fill="none" width="11" height="11">
+            <path d="M4 5h7M4 9h10M4 13h6" stroke="#0d0d14" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="16" cy="5" r="2.5" fill="#0d0d14"/>
+          </svg>
+        </div>
+        DocuMind
+      </div>
+      <p class="footer-copy">Built by <a href="https://github.com/muhammadsaami" target="_blank">Muhammad Sami</a></p>
+      <div class="footer-links">
+        <a href="https://github.com/muhammadsaami/documind" target="_blank">GitHub</a>
+        <a href="/api/health" target="_blank">API Health</a>
+        <a href="https://linkedin.com/in/muhammadsaami" target="_blank">LinkedIn</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="/static/js/app.js"></script>
+</body>
+</html>
